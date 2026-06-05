@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 184" role="img" aria-label="OrangeOS logo">
+  <defs>
+    <linearGradient id="orangeos-fill" x1="75" y1="12" x2="112" y2="183" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb21a"/>
+      <stop offset=".43" stop-color="#ff8500"/>
+      <stop offset="1" stop-color="#ff4d00"/>
+    </linearGradient>
+  </defs>
+
+  <path fill="url(#orangeos-fill)" transform="translate(115 55) rotate(38)" d="M-68 0C-55-19-23-24 0 0C-21 10-51 10-68 0Z"/>
+  <path fill="url(#orangeos-fill)" transform="translate(122 61) rotate(-49)" d="M0 0C9-13 31-17 42 0C30 9 9 8 0 0Z"/>
+  <path fill="url(#orangeos-fill)" fill-rule="evenodd" d="M104 55c-36 0-65 29-65 65s29 65 65 65 65-29 65-65-29-65-65-65zm0 31c19 0 34 15 34 34s-15 34-34 34-34-15-34-34 15-34 34-34z"/>
+</svg>

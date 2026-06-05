@@ -1,0 +1,131 @@
+name: App Manager CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  DEBIAN_FRONTEND: noninteractive
+
+jobs:
+  test-build-lint:
+    name: Test, Build, And Lint
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11"]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install system tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            desktop-file-utils \
+            dpkg-dev \
+            lintian \
+            librsvg2-bin \
+            shellcheck
+
+      - name: Install Python security scanner
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install bandit
+
+      - name: Compile source
+        run: python -m py_compile universal_ubuntu_installer.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Run Bandit high-severity scan
+        run: bandit -q -lll -r universal_ubuntu_installer.py
+
+      - name: Run ShellCheck
+        run: shellcheck build-deb.sh install-local.sh packaging/postinst packaging/postrm
+
+      - name: Build Debian package
+        run: ./build-deb.sh
+
+      - name: Run Lintian error check
+        run: lintian --fail-on error dist/*.deb
+
+      - name: Verify package metadata
+        run: |
+          deb="$(ls dist/app-manager_*_all.deb | tail -n 1)"
+          test "$(dpkg-deb -f "$deb" Package)" = "app-manager"
+          test "$(dpkg-deb -f "$deb" Version)" = "$(tr -d '[:space:]' < VERSION)"
+          dpkg-deb -f "$deb" Maintainer | grep -F "OrangeOS Team <packages@orangeos.local>"
+
+      - name: Verify extracted command
+        run: |
+          deb="$(ls dist/app-manager_*_all.deb | tail -n 1)"
+          rm -rf /tmp/app-manager-ci-extract
+          mkdir -p /tmp/app-manager-ci-extract
+          dpkg-deb -x "$deb" /tmp/app-manager-ci-extract
+          python -m py_compile /tmp/app-manager-ci-extract/usr/bin/app-manager
+          /tmp/app-manager-ci-extract/usr/bin/app-manager --version
+
+      - name: Generate checksums
+        run: sha256sum dist/* > dist/SHA256SUMS
+
+      - name: Upload package artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-manager-${{ matrix.python-version }}-package
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+
+  container-smoke:
+    name: Ubuntu Container Smoke
+    runs-on: ubuntu-24.04
+    needs: test-build-lint
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ubuntu: "20.04"
+            allow_failure: true
+          - ubuntu: "22.04"
+            allow_failure: false
+          - ubuntu: "24.04"
+            allow_failure: false
+    continue-on-error: ${{ matrix.allow_failure }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+
+      - name: Build Debian package
+        run: ./build-deb.sh
+
+      - name: Smoke test package in Ubuntu ${{ matrix.ubuntu }}
+        run: |
+          docker run --rm \
+            -v "$PWD:/workspace:ro" \
+            "ubuntu:${{ matrix.ubuntu }}" \
+            bash -euxo pipefail -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update
+              apt-get install -y apt-utils
+              apt-get install -y /workspace/dist/app-manager_*_all.deb
+              app-manager --version
+              printf "#!/bin/sh\n" > /tmp/example.AppImage
+              chmod +x /tmp/example.AppImage
+              app-manager --dry-run install /tmp/example.AppImage
+            '

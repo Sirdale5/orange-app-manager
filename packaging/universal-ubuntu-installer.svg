@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="App Manager logo">
+  <defs>
+    <linearGradient id="bagFill" x1="255" y1="95" x2="805" y2="910" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb323"/>
+      <stop offset="0.48" stop-color="#ff8300"/>
+      <stop offset="1" stop-color="#ff4b00"/>
+    </linearGradient>
+    <linearGradient id="lipFill" x1="210" y1="300" x2="825" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffbc37"/>
+      <stop offset="1" stop-color="#ff8a00"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <path fill="url(#bagFill)" fill-rule="evenodd" d="M314 344C314 170 406 84 512 84s198 86 198 260h-82c0-118-48-184-116-184s-116 66-116 184z"/>
+    <path fill="url(#bagFill)" d="M219 300h586c32 0 58 26 58 58v465c0 58-47 105-105 105H266c-58 0-105-47-105-105V358c0-32 26-58 58-58z"/>
+    <path fill="url(#lipFill)" d="M219 300h586c32 0 58 26 58 58v78H161v-78c0-32 26-58 58-58z" opacity="0.96"/>
+    <circle cx="378" cy="376" r="22" fill="#ffd066" opacity="0.45"/>
+    <circle cx="646" cy="376" r="22" fill="#ff8a00" opacity="0.35"/>
+    <path fill="#ffffff" d="M430 489C400 459 391 421 396 388c54-2 106 32 127 94-28 12-62 11-93 7z"/>
+    <path fill="#ffffff" d="M545 488c14-42 52-68 94-64 0 45-37 78-82 80-6-3-10-8-12-16z"/>
+    <path fill="#ffffff" fill-rule="evenodd" d="M512 510c-98 0-178 80-178 178s80 178 178 178 178-80 178-178-80-178-178-178zm0 72c59 0 106 47 106 106s-47 106-106 106-106-47-106-106 47-106 106-106z"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.agents/
+.codex/
+CODEX-Projects/
+*.deb
+*.buildinfo
+*.changes
+*.dsc

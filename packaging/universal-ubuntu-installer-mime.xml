@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/vnd.app-manager.appimage">
+    <comment>AppImage application</comment>
+    <glob pattern="*.AppImage"/>
+    <glob pattern="*.appimage"/>
+  </mime-type>
+  <mime-type type="application/vnd.app-manager.x86-64">
+    <comment>Linux x86_64 application</comment>
+    <glob pattern="*.x86_64"/>
+  </mime-type>
+  <mime-type type="application/vnd.flatpak.ref">
+    <comment>Flatpak reference</comment>
+    <glob pattern="*.flatpakref"/>
+  </mime-type>
+  <mime-type type="application/vnd.flatpak.repo">
+    <comment>Flatpak repository</comment>
+    <glob pattern="*.flatpakrepo"/>
+  </mime-type>
+  <mime-type type="application/vnd.flatpak">
+    <comment>Flatpak bundle</comment>
+    <glob pattern="*.flatpak"/>
+  </mime-type>
+  <mime-type type="application/vnd.snap">
+    <comment>Snap package</comment>
+    <glob pattern="*.snap"/>
+  </mime-type>
+</mime-info>

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=App Manager
+GenericName=App Installer and Manager
+Comment=Install, update, and remove apps from DEB, AppImage, Flatpak, Snap, and archive files
+Exec=app-manager gui %F
+Icon=app-manager-bag-crisp
+Terminal=false
+Categories=System;
+Keywords=installer;ubuntu;kubuntu;deb;flatpak;snap;appimage;
+StartupNotify=true
+StartupWMClass=app-manager
+MimeType=application/vnd.debian.binary-package;application/vnd.snap;application/vnd.flatpak;application/vnd.flatpak.ref;application/vnd.flatpak.repo;application/vnd.appimage;application/x-appimage;application/x-iso9660-appimage;application/vnd.app-manager.appimage;application/vnd.app-manager.x86-64;application/x-executable;application/x-shellscript;application/x-sh;application/x-desktop;application/zip;application/x-tar;application/gzip;application/x-compressed-tar;application/x-xz-compressed-tar;application/x-bzip-compressed-tar;application/zstd;

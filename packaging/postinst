@@ -1,0 +1,89 @@
+#!/usr/bin/env sh
+set -e
+
+refresh_user_desktop_cache() {
+  home_dir="$1"
+  user_name="$(basename "$home_dir")"
+  rm -f "$home_dir"/.cache/ksycoca* \
+    "$home_dir"/.cache/icon-cache.kcache \
+    "$home_dir"/.cache/kicon-cache* 2>/dev/null || true
+  for command in kbuildsycoca6 kbuildsycoca5; do
+    if command -v "$command" >/dev/null 2>&1; then
+      if [ "$user_name" = "root" ]; then
+        HOME="$home_dir" XDG_CACHE_HOME="$home_dir/.cache" "$command" --noincremental >/dev/null 2>&1 || true
+      elif command -v runuser >/dev/null 2>&1 && id "$user_name" >/dev/null 2>&1; then
+        runuser -u "$user_name" -- env HOME="$home_dir" XDG_CACHE_HOME="$home_dir/.cache" "$command" --noincremental >/dev/null 2>&1 || true
+      fi
+      break
+    fi
+  done
+}
+
+for old_path in \
+  /usr/bin/universal-ubuntu-installer \
+  /usr/share/applications/universal-ubuntu-installer.desktop \
+  /usr/share/icons/hicolor/scalable/apps/universal-ubuntu-installer.svg \
+  /usr/share/mime/packages/universal-ubuntu-installer.xml
+do
+  if [ -e "$old_path" ] || [ -L "$old_path" ]; then
+    rm -f "$old_path" || true
+  fi
+done
+
+for home_dir in /home/* /root; do
+  [ -d "$home_dir" ] || continue
+  for old_path in \
+    "$home_dir/.local/bin/app-manager" \
+    "$home_dir/.local/bin/uui" \
+    "$home_dir/.local/bin/universal-ubuntu-installer" \
+    "$home_dir/.local/share/applications/app-manager.desktop" \
+    "$home_dir/.local/share/applications/universal-ubuntu-installer.desktop"
+  do
+    if [ -e "$old_path" ] || [ -L "$old_path" ]; then
+      rm -f "$old_path" || true
+    fi
+  done
+  rm -f "$home_dir"/.local/share/applications/app-manager-existing-*.desktop \
+    "$home_dir"/.local/share/applications/app-manager-mirrored-*.desktop \
+    "$home_dir"/.local/share/applications/app-manager-deb-*.desktop \
+    "$home_dir"/.local/share/applications/app-manager-snap-*.desktop \
+    "$home_dir"/.local/share/applications/universal-ubuntu-installer*.desktop 2>/dev/null || true
+  rm -f "$home_dir"/.local/share/icons/hicolor/scalable/apps/app-manager.svg \
+    "$home_dir"/.local/share/icons/hicolor/scalable/apps/app-manager-bag-crisp.svg \
+    "$home_dir"/.local/share/icons/hicolor/scalable/apps/app-manager-bag.svg \
+    "$home_dir"/.local/share/icons/hicolor/scalable/apps/app-manager-orange.svg \
+    "$home_dir"/.local/share/icons/hicolor/scalable/apps/universal-ubuntu-installer.svg 2>/dev/null || true
+  for size in 16 22 24 32 48 64 128 256; do
+    rm -f "$home_dir/.local/share/icons/hicolor/${size}x${size}/apps/app-manager.png" \
+      "$home_dir/.local/share/icons/hicolor/${size}x${size}/apps/app-manager-bag-crisp.png" \
+      "$home_dir/.local/share/icons/hicolor/${size}x${size}/apps/app-manager-bag.png" \
+      "$home_dir/.local/share/icons/hicolor/${size}x${size}/apps/app-manager-orange.png" \
+      "$home_dir/.local/share/icons/hicolor/${size}x${size}/apps/universal-ubuntu-installer.png" 2>/dev/null || true
+  done
+  rm -f "$home_dir/.local/share/pixmaps/app-manager-bag-crisp.png" 2>/dev/null || true
+  rm -f "$home_dir/.local/share/pixmaps/app-manager-bag.png" 2>/dev/null || true
+  if command -v gtk-update-icon-cache >/dev/null 2>&1 && [ -d "$home_dir/.local/share/icons/hicolor" ]; then
+    gtk-update-icon-cache -q -t -f "$home_dir/.local/share/icons/hicolor" >/dev/null 2>&1 || true
+  fi
+  refresh_user_desktop_cache "$home_dir"
+done
+
+if command -v update-mime-database >/dev/null 2>&1; then
+  update-mime-database /usr/share/mime >/dev/null 2>&1 || true
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+fi
+
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+  gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+if command -v kbuildsycoca6 >/dev/null 2>&1; then
+  kbuildsycoca6 --noincremental >/dev/null 2>&1 || true
+elif command -v kbuildsycoca5 >/dev/null 2>&1; then
+  kbuildsycoca5 --noincremental >/dev/null 2>&1 || true
+fi
+
+exit 0

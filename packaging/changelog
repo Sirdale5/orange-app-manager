@@ -1,0 +1,951 @@
+app-manager (0.91.0) stable; urgency=medium
+
+  * Add app-manager --version for package smoke tests and user diagnostics.
+  * Rotate trusted-installer audit logs before they grow without bound.
+  * Install the VERSION file in package documentation so the packaged command
+    reports the same version as the .deb metadata.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 18:05:00 -0700
+
+app-manager (0.90.0) stable; urgency=medium
+
+  * Replace placeholder package maintainer metadata with an OrangeOS package
+    maintainer identity and copyright attribution.
+  * Record trusted-installer executions in a private per-user audit log without
+    logging the full environment.
+  * Write generated desktop launchers and receipts through atomic temp-file
+    replacement and sanitize generated desktop-entry fields.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 17:45:00 -0700
+
+app-manager (0.89.0) stable; urgency=medium
+
+  * Require an explicit terminal confirmation before executing trusted
+    .run/.bin/.sh installer scripts, showing the file name and short SHA-256
+    fingerprint.
+  * Add --yes for automation that intentionally bypasses trusted-installer
+    prompts after the user has already opted into --trust-installers.
+  * Include both stdout and stderr in command failure messages when both are
+    available.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 17:20:00 -0700
+
+app-manager (0.88.0) stable; urgency=medium
+
+  * Update README package build/install examples so they follow VERSION instead
+    of referencing an old .deb filename.
+  * Replace receipt metadata assertions with runtime guards so optimized Python
+    builds keep the same malformed-receipt behavior.
+  * Limit executable discovery depth inside extracted archives to avoid slow
+    scans on deeply nested archive trees.
+  * Show short SHA-256 fingerprints in GUI trusted-installer confirmations.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 16:55:00 -0700
+
+app-manager (0.87.0) stable; urgency=medium
+
+  * Use a dedicated PNG-only App Manager window icon for the KDE titlebar and
+    window-menu icon instead of the SVG/theme icon path.
+  * Install app-manager-window.png and embed the same PNG as the runtime
+    fallback so the running window gets one clean raster icon source.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 13:45:00 -0700
+
+app-manager (0.86.0) stable; urgency=medium
+
+  * Redraw the App Manager icon as a cleaner shopping bag with a larger,
+    simpler white OrangeOS mark for better readability.
+  * Replace the KDE titlebar/window-menu tiny icons with simplified orange
+    tile icons so no handle or leaf detail can render as a stray artefact.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 13:25:00 -0700
+
+app-manager (0.85.0) stable; urgency=medium
+
+  * Add hand-tuned titlebar-safe 16, 22, 24, and 32 pixel app icons to avoid
+    KWin decoration artefacts from downscaling the full artwork.
+  * Set the App Manager window icon before creating the Qt main window and
+    refresh it after show so KDE's window menu receives the clean pixmap set.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 13:05:00 -0700
+
+app-manager (0.84.0) stable; urgency=medium
+
+  * Replace the app icon's embedded raster logo with a vector mark so the KDE
+    launcher and titlebar icon render sharply at small sizes.
+  * Add crisp embedded Qt window icon pixmaps for common KDE titlebar sizes and
+    load those before theme icons to avoid stale or corrupted window-menu art.
+  * Move the launcher to a fresh app-manager-bag-crisp icon identity to force
+    KDE away from previously cached App Manager icons.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 12:45:00 -0700
+
+app-manager (0.83.0) stable; urgency=medium
+
+  * Enlarge the App Manager shopping-bag artwork and the centered OrangeOS
+    mark so KDE start-menu and window-menu icons read clearly at small sizes.
+  * Install the icon under a fresh app-manager-bag identity and point the
+    desktop launcher and runtime window icon lookup at it to override stale KDE
+    icon cache entries.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 12:20:00 -0700
+
+app-manager (0.82.0) stable; urgency=medium
+
+  * Center the visible OrangeOS mark inside the App Manager shopping-bag icon
+    using the logo alpha bounds, so the launcher and taskbar icon feel balanced.
+  * Refresh the packaged scalable app icon and embedded fallback PNG from the
+    same centered artwork.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 11:55:00 -0700
+
+app-manager (0.81.0) stable; urgency=medium
+
+  * Tune the OrangeOS leaf geometry to better match the concept image, with a
+    larger up-left leaf and a smaller up-right leaf.
+  * Refresh the embedded fallback icon from the revised SVG so the in-app icon
+    matches the packaged start-menu artwork.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 13:45:00 -0700
+
+app-manager (0.80.0) stable; urgency=medium
+
+  * Shrink and recenter the OrangeOS mark inside the app bag so the leaves and
+    O fit cleanly with more breathing room.
+  * Install the app icon under a fresh app-manager-orange icon name and point
+    the desktop launcher, Qt window icon, and notifications at that identity to
+    avoid stale KDE start-menu icon cache entries.
+  * Clear per-user KDE menu/icon caches and run kbuildsycoca for each home
+    during package install/remove when possible.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 13:25:00 -0700
+
+app-manager (0.79.0) stable; urgency=medium
+
+  * Remove Installed Apps sorting controls and scanner-level app-list sorting
+    so the list keeps the order App Manager discovers.
+  * Keep all detected installed apps in the Installed Apps list; search is the
+    only Installed Apps control that narrows the visible rows.
+  * Redraw the OrangeOS bag icon with concept-style leaf proportions: a larger
+    angled left leaf, smaller angled right leaf, and clean white O mark.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 12:55:00 -0700
+
+app-manager (0.78.0) stable; urgency=medium
+
+  * Replace Installed Apps category filters with a sort-only control so
+    Removable, Protected, and update-marked apps are all visible by default.
+  * Add sort modes for user apps first, name, updates first, and source while
+    keeping search as the only Installed Apps control that hides rows.
+  * Restore the orange app-bag icon with a white OrangeOS-style symbol based on
+    the original concept direction and refresh the embedded fallback icon.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 12:20:00 -0700
+
+app-manager (0.77.0) stable; urgency=medium
+
+  * Restore the original-style OrangeOS ring-and-leaves mark and rebuild the
+    app bag icon from that single artwork source.
+  * Replace Installed Apps filter buttons with checkbox filters matching the
+    Store filter style, including working combined filters such as Removable
+    plus Updates.
+  * Improve Installed Apps responsiveness by drawing large lists in smaller
+    batches, delaying startup scans slightly, and skipping hidden protected-list
+    redraws during normal filtering.
+  * Keep the launcher, Qt window/taskbar icon, Tk fallback icon, and
+    notifications pointed at the same app-manager icon identity.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 11:40:00 -0700
+
+app-manager (0.76.0) stable; urgency=medium
+
+  * Replace the OrangeOS mark with a cleaner original citrus-ring logo that
+    keeps the concept image's warm orange feel without copying its exact
+    silhouette.
+  * Rebuild the App Manager bag icon around the cleaner OrangeOS mark and
+    refresh the embedded fallback icon from the same SVG.
+  * Keep the UI responsive by delaying startup app scanning and drawing large
+    installed-app lists in small Qt batches.
+  * Clean stale per-user App Manager icons during package install/remove and
+    align the local installer StartupWMClass with the packaged desktop file.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 10:45:00 -0700
+
+app-manager (0.75.0) stable; urgency=medium
+
+  * Add an original OrangeOS logo asset built from a segmented orange O and
+    separated signal bars.
+  * Rebuild the App Manager icon around that OrangeOS logo and regenerate the
+    embedded PNG fallback from the same SVG.
+  * Point the desktop launcher, Qt window/header icon, Tk fallback, and
+    notifications at the same installed app-manager icon artwork.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 10:05:00 -0700
+
+app-manager (0.74.0) stable; urgency=medium
+
+  * Restore the orange bag with a white Orange OS-style mark as original
+    drawn artwork instead of the generic app-grid bag.
+  * Make the Qt taskbar icon match the launcher more reliably by preferring
+    the app-manager theme icon and matching the desktop StartupWMClass.
+  * Sort Installed Apps with stable natural ordering, keeping removable apps
+    ahead of protected/system items in the All filter.
+
+ -- OrangeOS Team <packages@orangeos.local>  Tue, 02 Jun 2026 09:10:00 -0700
+
+app-manager (0.73.0) stable; urgency=medium
+
+  * Use the same app-manager icon identity for the desktop launcher, Qt
+    window/taskbar icon, and update notifications.
+  * Replace the icon artwork with an original orange app-bag mark with white
+    app tiles so it remains readable without copying a third-party logo.
+  * Rename the main app list to Installed Apps and add visible All, Removable,
+    Protected, and Updates filters.
+  * Make Installed Apps scrolling smoother by avoiding per-row Qt action
+    widgets in the large installed-app list and using selected-app actions.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 21:25:00 -0700
+
+app-manager (0.72.0) stable; urgency=medium
+
+  * Add a visible Apps only Store filter so users can see that dependency
+    parts are hidden by default and turn the filter off when they want raw
+    package results.
+  * Smooth Qt list scrolling by using uniform row heights, per-pixel scrolling,
+    cached icons/search text, and repaint-free Store list rebuilds.
+  * Narrow the Qt Advanced drawer and keep it scrollable so it stays inside
+    the window edge more reliably.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 20:45:00 -0700
+
+app-manager (0.71.0) stable; urgency=medium
+
+  * Filter Store search results so dependency parts, libraries, plugins,
+    runtimes, dev/doc/debug packages, and language bindings do not appear as
+    normal install choices.
+  * Keep Store installs focused on user-facing apps while native package
+    managers still install dependencies automatically.
+  * Put the Qt Advanced drawer inside a scrollable bounded panel to avoid
+    clipping controls or logs at the window edge.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 20:20:00 -0700
+
+app-manager (0.70.0) stable; urgency=medium
+
+  * Treat user-facing virtualization frontends such as VirtualBox, GNOME Boxes,
+    Virtual Machine Manager, VMware, Quickemu, and QEMU GUI tools as removable
+    apps instead of protected system components.
+  * Keep virtualization backend pieces such as DKMS modules, daemons, and
+    support packages out of the removable app bucket unless they are clear
+    user-facing apps.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 19:55:00 -0700
+
+app-manager (0.69.0) stable; urgency=medium
+
+  * Debounce Apps and Drivers search fields so typing no longer rebuilds
+    large result lists on every keystroke.
+  * Cache app search text and Qt app icons, and freeze Qt list repaints while
+    rows are rebuilt for smoother filtering.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 19:25:00 -0700
+
+app-manager (0.68.0) stable; urgency=medium
+
+  * Switch the app icon to an orange store bag with a white logo mark so it
+    stays readable on dark taskbars and docks.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 19:05:00 -0700
+
+app-manager (0.67.0) stable; urgency=medium
+
+  * Show protected/system support items inside the Apps page with a clear
+    Protected status instead of a separate visible Protected Apps section.
+  * Improve Store icon handling by rejecting empty theme pixmaps and using
+    generated fallback tiles when app-source metadata has no usable icon.
+  * Clean up the app icon by removing the orange/outlined bag handle so the
+    black bag and orange O read better at taskbar size.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 18:45:00 -0700
+
+app-manager (0.66.0) stable; urgency=medium
+
+  * Update the app icon to use a transparent background with a black store bag,
+    smaller orange O, and orange leaves fully inside the bag.
+  * Remove the persistent Qt tray icon used for notifications so App Manager
+    no longer leaves an unclosable running indicator behind.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 18:25:00 -0700
+
+app-manager (0.65.0) stable; urgency=medium
+
+  * Replace the app icon with a simpler all-black store bag and an orange O
+    fully inside the bag body for better small-size readability.
+  * Improve Store fallback icons with cleaner app tiles and broader theme-icon
+    aliases for common apps.
+  * Improve Store already-installed detection by matching normalized app names,
+    targets, Flatpak IDs, Snap names, desktop launchers, and common aliases.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 18:10:00 -0700
+
+app-manager (0.64.0) stable; urgency=medium
+
+  * Replace the app icon with a cleaner concept-inspired store bag mark that
+    stays readable at dock and taskbar sizes.
+  * Send Qt update notifications from the running App Manager process so the
+    desktop shell shows App Manager as the notification source.
+  * Restore plain App Manager naming in the window header and desktop metadata.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 17:55:00 -0700
+
+app-manager (0.63.0) stable; urgency=medium
+
+  * Replace the app icon with a simpler dock-style orange square, white store
+    bag, and larger Orange OS mark for better readability at taskbar sizes.
+  * Make the Store page open with a Popular Apps list of common desktop apps
+    across APT, Snap, and Flatpak before the user searches.
+  * Let an empty Store search restore the Popular Apps landing view.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 17:35:00 -0700
+
+app-manager (0.62.0) stable; urgency=medium
+
+  * Replace bright Qt control gradients with flatter high-contrast surfaces so
+    button, navigation, and header text stay easier to read.
+  * Update the shared app icon to a clearer store-style shopping bag with the
+    Orange OS mark on it.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 17:15:00 -0700
+
+app-manager (0.61.0) stable; urgency=medium
+
+  * Hide the Qt header progress chip while idle so the Ready state appears as
+    plain status text instead of a button-like pill.
+  * Show the progress chip only while work is active, using Working or the
+    current percentage beside the integrated header loading line.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 16:55:00 -0700
+
+app-manager (0.60.0) stable; urgency=medium
+
+  * Remove muddy brown tones from the dark Orange OS palette and switch
+    dark surfaces, hover states, chips, selections, and scrollbars to clean
+    graphite colors.
+  * Move the Qt loading bar into a slim full-header activity line so progress
+    feels integrated with the window chrome.
+  * Replace the icon with a clearer Orange OS app-manager mark built around
+    app tiles and an install/package cue.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 16:35:00 -0700
+
+app-manager (0.59.0) stable; urgency=medium
+
+  * Restyle the Qt interface around the Orange OS concept with darker glass
+    surfaces, white typography, and stronger orange gradient accents.
+  * Update the launcher metadata and in-app header copy for Orange OS.
+  * Replace the shared app icon with an original Orange OS inspired installer
+    mark so the window, taskbar, and menu identity stay unified.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 15:10:00 -0700
+
+app-manager (0.58.0) stable; urgency=medium
+
+  * Gray out already-installed Store results and replace their Install action
+    with a disabled Installed button.
+  * Refresh visible Store results when the background app scan finishes so
+    installed Store entries update without a new search.
+  * Integrate the Qt loading bar into the header status strip as a slim
+    activity line that hides when idle.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 14:35:00 -0700
+
+app-manager (0.57.0) stable; urgency=medium
+
+  * Make Qt row action buttons fixed to compact text-based widths instead of
+    stretching across the whole action cell.
+  * Reduce Store, Apps, and Protected Apps action column widths while preserving
+    enough space for readable labels.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 14:10:00 -0700
+
+app-manager (0.56.0) stable; urgency=medium
+
+  * Reserve fixed-width Qt action columns so Store, Apps, and Protected Apps row
+    buttons do not get clipped when labels are longer or rows have two actions.
+  * Rank Store exact-name results as APT/.deb first, then Flatpak, then Snap,
+    before showing other related packages or plugins.
+  * Increase row button minimum widths and action container sizing for more
+    reliable readable labels.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 13:55:00 -0700
+
+app-manager (0.55.0) stable; urgency=medium
+
+  * Add generated fallback icons and an icon detail preview for Store results
+    so Store rows no longer appear blank when app-source metadata has no icon.
+  * Give Qt action buttons stronger minimum sizing so button labels stay
+    readable in row action cells.
+  * Move Qt app and protected-app removal to row-level buttons, replacing the
+    selected-row remove footers in the main interface.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 13:25:00 -0700
+
+app-manager (0.54.0) stable; urgency=medium
+
+  * Move Store install actions into each result row instead of a detached
+    selected-result button.
+  * Move per-app update actions into app rows while keeping Update All for
+    bulk updates.
+  * Report already-installed apps separately from real failures, including
+    mixed install batches.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 12:35:00 -0700
+
+app-manager (0.53.0) stable; urgency=medium
+
+  * Make Store search much faster by querying APT, Snap, and Flatpak in
+    parallel instead of one after another.
+  * Cache recent Store searches in memory so repeated searches return
+    instantly during the same app session.
+  * Shorten Store command timeouts and keep APT searches focused on package
+    names so slow remotes do not make the interface feel stuck.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 12:05:00 -0700
+
+app-manager (0.52.0) stable; urgency=medium
+
+  * Add a Qt Store page for searching APT, Snap, and Flatpak app sources from
+    one interface.
+  * Rank store results so exact app matches appear above plugins, libraries,
+    development packages, and support packages.
+  * Install Store selections through the same verified app-manager install flow
+    used by opened files and typed package targets.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 11:45:00 -0700
+
+app-manager (0.51.0) stable; urgency=medium
+
+  * Add a modern Qt desktop interface as the default GUI so App Manager feels
+    closer to KDE Discover instead of a heavily customized Tk utility.
+  * Keep the older Tk interface available with app-manager gui --tk as a
+    fallback while the package now depends on python3-pyqt6 for the main UI.
+  * Move the same install, remove, update, protected-app, driver, notification,
+    and advanced-log workflows into the Qt interface.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 11:20:00 -0700
+
+app-manager (0.50.0) stable; urgency=medium
+
+  * Restore rounded action buttons using anti-aliased generated button images
+    so corners look smooth instead of jagged.
+  * Replace stock vertical scrollbars in the main app surfaces with slim custom
+    scrollbars that blend into list and text areas.
+  * Keep the lightweight Python frontend for this build while leaving the app
+    ready for a future Qt/Kirigami frontend if it needs Discover-grade polish.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 10:50:00 -0700
+
+app-manager (0.49.0) stable; urgency=medium
+
+  * Remove the experimental Store section so the app stays focused on the
+    reliable install, update, remove, protected-app, and driver workflows.
+  * Replace the canvas-drawn rounded buttons with cleaner native action
+    buttons that render crisply and keep readable hover and pressed states.
+  * Blend vertical scrollbars into the list surfaces for a cleaner, less dated
+    appearance.
+
+ -- OrangeOS Team <packages@orangeos.local>  Mon, 01 Jun 2026 00:10:00 -0700
+
+app-manager (0.48.0) stable; urgency=medium
+
+  * Add generated app-style icons for Store results and fallback app-list
+    entries so rows no longer look blank when package metadata has no icon.
+  * Replace stock action buttons with rounded buttons that have visible hover
+    and pressed states while keeping text high-contrast.
+  * Integrate the activity/progress bar into the header, modernize vertical
+    scrollbars, enlarge the default window, and reduce page chrome so app
+    lists have more usable room.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 06:45:00 -0700
+
+app-manager (0.47.0) stable; urgency=medium
+
+  * Add a lightweight Store section for searching APT, Snap, and Flatpak apps
+    from one app-manager-style interface.
+  * Let Store results install through the same verified App Manager install
+    path used by opened files and typed package names.
+  * Make the Store page the normal first screen and polish the header copy so
+    the app feels closer to KDE Discover while staying simple.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 06:20:00 -0700
+
+app-manager (0.46.0) stable; urgency=medium
+
+  * Polish the desktop interface with richer page headers, count badges,
+    cleaner search rows, and a wider, more balanced navigation rail.
+  * Add selected-app detail strips to Apps and Protected Apps so source,
+    update state, related entries, and removal targets are easier to review.
+  * Tighten action labels and spacing for a more app-manager-like workflow.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 05:55:00 -0700
+
+app-manager (0.45.0) stable; urgency=medium
+
+  * Add a prominent GUI confirmation before executing trusted .run, .bin, or
+    .sh installer scripts.
+  * Make legacy launcher path rewriting avoid similarly named sibling paths
+    such as App and App-fork.
+  * Write install receipts atomically after verification and keep command logs
+    quieter unless verbose or dry-run mode is enabled.
+  * Declare the Python 3.10+ runtime requirement in the Debian package.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 05:30:00 -0700
+
+app-manager (0.44.0) stable; urgency=medium
+
+  * Make the Apps and Protected Apps lists larger and easier to read with
+    KDE-launcher-style row sizing, bigger list icons, and wider app columns.
+  * Polish the app list presentation with padded search fields, cleaner status
+    labels, subtle alternating rows, and update-highlighted entries.
+  * Increase the default window size so the larger app list has more room.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 05:05:00 -0700
+
+app-manager (0.43.0) stable; urgency=medium
+
+  * Point the desktop launcher at the installed App Manager SVG by absolute
+    path so KDE does not reuse a stale named icon from cache for the taskbar.
+  * Install rendered hicolor PNG sizes alongside the SVG so launchers, menus,
+    and taskbars all resolve the same original icon.
+  * Refresh KDE's application cache after package install and removal.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 04:45:00 -0700
+
+app-manager (0.42.0) stable; urgency=medium
+
+  * Replace the app icon with a unified original orange app-box mark for the
+    desktop launcher, in-app header, and Tk window/taskbar icon.
+  * Embed a PNG render of the package SVG so the running window uses the same
+    visual identity as the installed app menu icon.
+  * Install the same icon during local source installs as well as Debian
+    package installs.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 04:30:00 -0700
+
+app-manager (0.41.0) stable; urgency=medium
+
+  * Replace the native notebook tabs with a custom modern sidebar and content
+    stack so navigation looks cleaner and more deliberate.
+  * Add a bordered content surface, consistent sidebar captions, selected-page
+    accent rail, and hover styling for a more polished KDE-style layout.
+  * Keep install, removal, update, driver, and protected-app behavior unchanged.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 04:10:00 -0700
+
+app-manager (0.40.0) stable; urgency=medium
+
+  * Make the side navigation rail look cleaner with shorter labels, fixed tab
+    widths, and balanced padding so pages align evenly.
+  * Keep the full page headings inside each tab while simplifying the rail to
+    Install, Apps, Protected, and Drivers.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 03:50:00 -0700
+
+app-manager (0.39.0) stable; urgency=medium
+
+  * Polish the desktop UI toward a KDE Discover-style layout with a cleaner
+    toolbar header, softer system-aware surfaces, and a left navigation rail.
+  * Tighten spacing, list row height, tab styling, and progress presentation so
+    the GUI feels more like a native KDE utility.
+  * Keep the existing install, update, remove, driver, and protected-app
+    behavior unchanged while updating only the interface layer.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 03:35:00 -0700
+
+app-manager (0.38.0) stable; urgency=medium
+
+  * Rework app sorting around "apps users can remove" versus "apps users
+    should not remove" instead of protecting normal common apps.
+  * Keep normal browser packages such as Chrome, Chromium, Brave, and Firefox
+    in Apps when they are installed as user-facing apps.
+  * Sort XDG utilities, desktop portals, MIME support, launcher support, and
+    icon theme support packages into Protected Apps.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 03:10:00 -0700
+
+app-manager (0.37.0) stable; urgency=medium
+
+  * Polish the GUI with OS-aware light/dark theme detection, cleaner fonts,
+    and a more modern orange-and-neutral desktop look.
+  * Color-code install, update, remove, refresh, and driver buttons while
+    keeping unavailable update buttons disabled until updates are detected.
+  * Keep desktop notifications enabled for both app updates and recommended
+    driver updates through the Advanced notification setting.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 02:40:00 -0700
+
+app-manager (0.36.0) stable; urgency=medium
+
+  * Make Update All update only apps marked as having updates instead of every
+    package-managed app in the list.
+  * Keep command-line update all on the same update-needed targeting behavior.
+  * Check for recommended driver updates in the background and notify when
+    Ubuntu's driver tool reports one.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 02:05:00 -0700
+
+app-manager (0.35.0) stable; urgency=medium
+
+  * Keep the GUI responsive by avoiding deep icon searches and icon conversion
+    while app rows are drawn.
+  * Check for available APT, Snap, and Flatpak updates in the background and
+    mark apps that have updates available.
+  * Add an Advanced option for desktop update notifications when notify-send is
+    available.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 01:35:00 -0700
+
+app-manager (0.34.0) stable; urgency=medium
+
+  * Show cached app scan results immediately while refreshing the app list in
+    the background.
+  * Avoid rewriting unchanged mirrored launchers during app-list sync.
+  * Sort auto-installed APT dependencies into Protected Apps and run apt
+    autoremove after successful APT removals.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 01:05:00 -0700
+
+app-manager (0.33.0) stable; urgency=medium
+
+  * Hide or remove stale native desktop launchers after uninstall so removed
+    apps do not remain visible in the start menu.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 00:35:00 -0700
+
+app-manager (0.32.0) stable; urgency=medium
+
+  * Show more real app icons in the Apps and Protected Apps lists by searching
+    XDG, Flatpak export, Snap desktop, and normal icon theme folders.
+  * Prefer bitmap icons for the Tk app list while preserving SVG icons for
+    start-menu launcher integration.
+  * Rasterize SVG/XPM icons into App Manager's GUI icon cache when converter
+    tools are available.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sun, 31 May 2026 00:10:00 -0700
+
+app-manager (0.31.0) stable; urgency=medium
+
+  * Remove the in-app file picker from the Install App tab.
+  * Keep file installs focused on the desktop Open With App Manager workflow.
+  * Update install-tab wording for opened files and app-name installs.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 19:05:00 -0700
+
+app-manager (0.30.0) stable; urgency=medium
+
+  * Discover Flatpaks from user and system Flatpak filesystem roots, including
+    exported launchers and per-app active/export launcher folders.
+  * Keep Flatpak user/system scope on filesystem-discovered apps so removal and
+    updates use the right Flatpak installation.
+  * Rename the installed app tabs to Apps and Protected Apps.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 18:45:00 -0700
+
+app-manager (0.29.0) stable; urgency=medium
+
+  * Speed up installed-app scanning by batching package-owner lookups and using
+    package metadata from the main APT scan instead of one command per package.
+  * Detect NoDisplay helper launchers and bundle related app entries under the
+    main app with a related-item count.
+  * Expand Should Keep sorting for desktop support packages, KDE/Plasma helpers,
+    printing/network services, and Snap base dependencies.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 18:05:00 -0700
+
+app-manager (0.28.0) stable; urgency=medium
+
+  * Improve Flatpak discovery with scoped and unscoped list fallbacks.
+  * Parse Flatpak desktop launchers that use env, /usr/bin/flatpak, and
+    option/value forms.
+  * Put manual user-installed APT apps in User Apps unless they match the
+    beginner-focused Should Keep rules.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 17:20:00 -0700
+
+app-manager (0.27.0) stable; urgency=medium
+
+  * Rename the app buckets to Usually Safe and Should Keep so the UI matches
+    beginner-focused removal guidance.
+  * Sort Ubuntu Error Tracker/Apport and crash/error reporting tools into
+    Should Keep.
+  * Expand Should Keep rules for driver tools, software sources, update tools,
+    USB startup disk tools, language/input helpers, and common desktop apps.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 16:45:00 -0700
+
+app-manager (0.26.0) stable; urgency=medium
+
+  * Make the installed-app scan run in the background so the window opens
+    before package and launcher discovery finishes.
+  * Remove the duplicate bottom progress bar and keep the top progress bar.
+  * Search XDG application folders and /opt for more desktop launchers.
+  * Detect package ownership from launcher Exec paths when the desktop file
+    itself is not owned by a package.
+  * Let launcher-only entries be removed or hidden with a clear warning that
+    the real app may remain installed.
+  * Cache protected-package checks during scans to speed up app discovery.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 16:20:00 -0700
+
+app-manager (0.25.0) stable; urgency=medium
+
+  * Scan manually installed APT apps even when they do not provide a visible
+    desktop launcher.
+  * Search desktop application folders recursively so nested launchers are not
+    missed.
+  * Scan user and system Flatpak apps separately and keep their remove/update
+    scope.
+  * Keep normal game launchers such as Steam out of Necessary Apps while still
+    hiding core packages from the regular app list.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 15:45:00 -0700
+
+app-manager (0.24.0) stable; urgency=medium
+
+  * Verify APT, Snap, and Flatpak removals before reporting success.
+  * Clean stale App Manager frontend and start-menu launchers after removal,
+    including older mirror and fallback launcher names.
+  * Give the desktop launcher a clearer beginner-friendly description.
+  * Switch the installed app icon to an orange design and set the Tk window
+    icon/WM class so the taskbar uses the App Manager icon.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 14:55:00 -0700
+
+app-manager (0.23.0) stable; urgency=medium
+
+  * Preserve valid App Manager start-menu entries during app-list refresh and
+    sync instead of deleting mirrored APT/deb/Snap launchers.
+  * Batch APT and Snap updates into one admin authorization.
+  * Include system-scope Flatpak updates in the same admin batch while keeping
+    user-scope Flatpaks unprivileged.
+  * Parse per-manager update results so "no updates available" from Snap does
+    not make the whole update run finish as a failure.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 13:20:00 -0700
+
+app-manager (0.22.0) stable; urgency=medium
+
+  * Stop the Advanced toggle from forcing the window back to fixed dimensions,
+    so maximized and fullscreen windows stay expanded.
+  * Add F11 fullscreen support and Escape to leave fullscreen.
+  * Redraw loading bars whenever the main window resizes.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 12:50:00 -0700
+
+app-manager (0.21.0) stable; urgency=medium
+
+  * Add a prominent loading bar directly under the header so process activity
+    is visible immediately.
+  * Start the loading animation as soon as install, remove, update, or driver
+    actions begin instead of briefly sitting at 0%.
+  * Keep the footer progress bar in sync with the new top loading strip.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 12:35:00 -0700
+
+app-manager (0.20.0) stable; urgency=medium
+
+  * Write mirrored APT, Snap, Flatpak, and imported launchers into the real
+    user start-menu directory as well as the App Manager folder.
+  * Remove hidden-menu fields from mirrored desktop files and verify the start
+    menu entry exists before reporting install success.
+  * Replace the theme-dependent progress widget with a visible orange loading
+    bar that animates during installs, removals, updates, and driver actions.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 12:10:00 -0700
+
+app-manager (0.19.0) stable; urgency=medium
+
+  * Add fallback start-menu launchers for local .snap files when Snap does not
+    immediately provide a desktop entry.
+  * Add automated smoke coverage across supported app types, including
+    AppImage, .tar.gz archives, generic binaries, Debian packages, Snap,
+    Flatpak, directories, desktop launchers, and update batches.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 11:15:00 -0700
+
+app-manager (0.18.0) stable; urgency=medium
+
+  * Add fallback start-menu launchers for APT/deb apps when no desktop file is
+    discovered after install.
+  * Generate per-app SVG icons for portable apps and fallback launchers so menu
+    entries do not appear blank.
+  * Show an indeterminate loading bar while installs, removals, and updates are
+    actively running.
+  * Treat "no updates available" package-manager responses as successful update
+    results instead of failures.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 00:45:00 -0700
+
+app-manager (0.17.0) stable; urgency=medium
+
+  * Verify installs before reporting success: APT/deb, Snap, and Flatpak
+    installs are checked with their native query tools.
+  * Verify portable, archive, directory, and launcher installs by checking the
+    managed file/folder and generated launchers actually exist.
+  * Refresh the user desktop/KDE app cache after creating launchers so newly
+    registered portable apps show up sooner in the app menu.
+
+ -- OrangeOS Team <packages@orangeos.local>  Sat, 30 May 2026 00:15:00 -0700
+
+app-manager (0.16.0) stable; urgency=medium
+
+  * Switch to a cleaner orange-and-neutral palette with no brown header tones.
+  * Make the progress bar more visible in a dedicated footer panel.
+  * Make duplicate install detection less aggressive; package installs now use
+    native manager output and portable apps require a matching App Manager
+    receipt or launcher before showing "already installed."
+  * Include Necessary Apps in Update All, since updating them is safe.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 22:55:00 -0700
+
+app-manager (0.15.0) stable; urgency=medium
+
+  * Move common keep-worthy desktop apps into Necessary Apps even when they are
+    not strictly required system packages.
+  * Add keep recommendations for file managers, terminals, settings, software
+    tools, browsers, office/mail apps, driver/update tools, and common KDE apps.
+  * Refresh the desktop interface with a warmer orange color scheme and nicer
+    tab styling.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 22:35:00 -0700
+
+app-manager (0.14.0) stable; urgency=medium
+
+  * Keep the progress bar visible after install, remove, and update runs and
+    show a percentage beside it.
+  * Add clearer "already installed" handling for portable apps, APT/deb,
+    Snap, Flatpak, directory imports, and desktop launcher imports.
+  * Improve notebook tab styling while keeping the rest of the interface layout.
+  * Add command tests for the batched update path.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 22:10:00 -0700
+
+app-manager (0.13.0) stable; urgency=medium
+
+  * Rename the Remove Apps tab to Apps and polish the main desktop layout.
+  * Show visible progress during active install, remove, and update operations.
+  * Batch package updates so APT refresh/upgrades and Snap refreshes share one
+    admin authorization prompt where possible.
+  * Flatten the visible AppManager folder so apps and launchers sit directly in
+    it, with App Manager bookkeeping moved under a hidden metadata folder.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 21:40:00 -0700
+
+app-manager (0.12.0) stable; urgency=medium
+
+  * Add Update Selected and Update All actions to the Remove Apps tab.
+  * Add app-manager update all and explicit apt:/snap:/flatpak: update targets.
+  * Update APT/deb-owned apps, Snaps, and Flatpaks through their native tools
+    while leaving portable apps/manual binaries as manual-update items.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 20:25:00 -0700
+
+app-manager (0.11.0) stable; urgency=medium
+
+  * Clean old local install files from ~/.local/bin and user application menus
+    during install and removal, preventing stale App Manager launchers from
+    surviving outside apt.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 20:10:00 -0700
+
+app-manager (0.10.0) stable; urgency=medium
+
+  * Stop adding duplicate native APT/Snap/Flatpak launchers to the start menu;
+    native apps now mirror only into the All Apps folder.
+  * Clean old duplicate native-app menu mirrors created by earlier builds during
+    app scans.
+  * Clarify KDE Plasma components such as Emoji Selector as protected desktop
+    components instead of implying they are standalone essential apps.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 19:55:00 -0700
+
+app-manager (0.9.0) stable; urgency=medium
+
+  * Add determinate install/remove progress in the desktop GUI.
+  * Copy portable app icons into the user's icon theme and reference them from
+    generated start-menu launchers.
+  * Replace plain installed-app listboxes with icon-capable app rows.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 19:25:00 -0700
+
+app-manager (0.8.0) stable; urgency=medium
+
+  * Make package upgrades clean up leftover universal-ubuntu-installer system
+    files automatically.
+  * Add Breaks/Replaces metadata for the old package name so apt handles the
+    rename cleanly during install.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 19:05:00 -0700
+
+app-manager (0.7.0) stable; urgency=medium
+
+  * Detect AppImages by file signature as well as extension.
+  * Remove the manual APT/Snap/Flatpak type selector from the Install App tab.
+  * Auto-detect typed install targets, using Flatpak IDs when they look like
+    reverse-domain app IDs and APT for normal package names.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 18:55:00 -0700
+
+app-manager (0.6.0) stable; urgency=medium
+
+  * Route all GUI and CLI installs through the same app-type autodetector.
+  * Register AppImage, x86_64, generic ELF/script binaries, and archive apps even
+    when executable bits are missing.
+  * Search Remove Apps, Necessary Apps, and Drivers tabs.
+  * Broaden already-installed app scanning with Flatpak and Snap command output,
+    plus more desktop launcher locations.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 18:35:00 -0700
+
+app-manager (0.5.0) stable; urgency=medium
+
+  * Add a Drivers tab backed by Ubuntu driver tooling.
+  * Split risky desktop/system/driver packages into a Protected Apps tab.
+  * Improve app type detection for AppImages, archives, x86_64 files, and generic Linux binaries.
+  * Add app-manager sync and app-manager drivers command-line actions.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 16:20:00 -0700
+
+app-manager (0.4.0) stable; urgency=medium
+
+  * Rename the application and installed command to app-manager.
+  * Add a two-tab GUI for installing and removing apps.
+  * Scan already-installed APT, Flatpak, and Snap desktop applications.
+  * Sync discovered apps into one "All Apps" launcher folder.
+  * Keep a uui compatibility command.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 15:45:00 -0700
+
+universal-ubuntu-installer (0.3.0) stable; urgency=medium
+
+  * Accept files passed from "Open With" by desktop file managers.
+  * Register supported application file MIME types.
+  * Hide logs and installer internals behind an Advanced toggle.
+  * Refresh desktop and MIME caches after install or removal.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 15:05:00 -0700
+
+universal-ubuntu-installer (0.2.0) stable; urgency=medium
+
+  * Add a full desktop GUI with target queue, options, log output, and launcher folder access.
+  * Use pkexec for graphical admin prompts when launched from the app menu.
+  * Make python3-tk a package dependency so the app menu launcher works after install.
+  * Add an application icon.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 14:15:00 -0700
+
+universal-ubuntu-installer (0.1.0) stable; urgency=medium
+
+  * Initial local Debian package.
+
+ -- OrangeOS Team <packages@orangeos.local>  Fri, 29 May 2026 12:00:00 -0700
